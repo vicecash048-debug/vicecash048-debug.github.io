@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://bsc-dataseed.bnbchain.org https://bsc-rpc.publicnode.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>VICE: rol multijugador realista</title>
+<meta name="description" content="Juego de rol multijugador realista en desarrollo. Una ciudad, muchas vidas y una sola moneda: VICE.">
+<meta name="theme-color" content="#17120f">
+<link rel="icon" type="image/png" href="img/token.png">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <a class="brand" href="#inicio"><img src="img/logo.svg" alt="VICE" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="#ciudad">La ciudad</a>
+    <a href="#moneda">La moneda</a>
+    <a href="#comprar">Comprar</a>
+    <a data-discord>Discord</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="inicio">
+    <img class="hero-art" src="img/hero.webp" width="1920" height="1080" alt="Ilustración: un deportivo rojo entra por la autopista a una ciudad con palmeras al atardecer.">
+    <div class="hero-text">
+      <h1>Una ciudad.<br>Tu otra vida.</h1>
+      <p>VICE es un juego de rol multijugador realista. Tú eliges quién eres y vives con las consecuencias.</p>
+      <div class="actions">
+        <a class="button" data-discord>Entrar al Discord</a>
+        <a class="text-link" href="#comprar">Comprar VICE</a>
+      </div>
+      <p class="note">Nuestro equipo lo está desarrollando. Las imágenes son arte conceptual.</p>
+    </div>
+  </section>
+
+  <section class="look">
+    <h2>La calle que estamos construyendo</h2>
+    <figure>
+      <img src="img/calle.webp" width="1344" height="756" loading="lazy" alt="Imagen conceptual en tercera persona: un personaje camina por una avenida con palmeras junto a un deportivo negro y azul, con minimapa, dinero y munición en pantalla.">
+      <figcaption>Imagen conceptual del estilo que buscamos. No es una captura del juego.</figcaption>
+    </figure>
+  </section>
+
+  <section class="city" id="ciudad">
+    <div class="city-head">
+      <h2>¿De qué lado vas a estar?</h2>
+      <p>Aquí no hay misiones que te digan qué hacer. La historia sale de lo que hacen los demás jugadores, y de lo que haces tú.</p>
+    </div>
+    <div class="panels">
+      <article class="panel panel-a">
+        <img src="img/patrulla.webp" width="1200" height="900" loading="lazy" alt="Ilustración: dos policías junto a su patrulla en una noche de lluvia.">
+        <div class="caption"><h3>Con placa</h3><p>Patrulla, responde llamadas y decide cuándo mirar a otro lado.</p></div>
+      </article>
+      <article class="panel panel-b">
+        <img src="img/puerto.webp" width="1200" height="900" loading="lazy" alt="Ilustración: dos personas cierran un trato con un maletín en el puerto.">
+        <div class="caption"><h3>Con un maletín</h3><p>Cierra tratos en el puerto. La confianza también se paga.</p></div>
+      </article>
+      <article class="panel panel-c">
+        <img src="img/negocio.webp" width="1200" height="900" loading="lazy" alt="Ilustración: una tienda de barrio abierta de noche, con una moto en la puerta.">
+        <div class="caption"><h3>Con tu propio local</h3><p>Abre la persiana, contrata gente y aguanta hasta fin de mes.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="money" id="moneda">
+    <img class="coin" src="img/moneda.webp" width="640" height="640" loading="lazy" alt="Moneda dorada con una V sobre el perfil de la ciudad.">
+    <div class="money-text">
+      <h2>Todo se paga en VICE</h2>
+      <p>El sueldo, el alquiler, la multa y el favor. VICE será la moneda del juego y funciona en BNB Smart Chain.</p>
+      <dl>
+        <div><dt>Suministro</dt><dd>1.000.000.000 VICE</dd></div>
+        <div><dt>Emisión nueva</dt><dd>Ninguna. El contrato no puede crear más</dd></div>
+        <div><dt>Red</dt><dd>BNB Smart Chain (BEP-20)</dd></div>
+        <div><dt>Contrato</dt><dd id="contract">Próximamente</dd></div>
+      </dl>
+      <button class="button dark" id="copy" type="button" hidden>Copiar dirección</button>
+      <p class="warning">VICE es una moneda para jugar, no una inversión, y no promete ganancias. Nadie del equipo te pedirá tu frase semilla ni tu clave privada.</p>
+    </div>
+  </section>
+
+  <section class="buy" id="comprar">
+    <div class="buy-info">
+      <h2>Compra VICE</h2>
+      <p>Cambias BNB por VICE en PancakeSwap sin salir de esta página. Tu billetera te pide confirmar cada paso.</p>
+      <h3>Antes de comprar</h3>
+      <ul>
+        <li>El juego está en desarrollo. Todavía no puedes gastar VICE en él.</li>
+        <li>El equipo recibió todo el suministro inicial y conserva lo que no está en PancakeSwap.</li>
+        <li>La liquidez es baja y no está bloqueada. El precio puede moverse mucho y quizá no puedas vender al precio que pagaste.</li>
+        <li>Compra solo lo que puedas perder por completo.</li>
+      </ul>
+    </div>
+    <div class="buy-box">
+      <p id="buy-closed">La compra abre cuando VICE esté en la red principal.</p>
+      <form id="buy-form" hidden>
+        <label for="buy-amount">Pagas en BNB</label>
+        <input id="buy-amount" inputmode="decimal" autocomplete="off" placeholder="0,001">
+        <dl>
+          <div><dt>Recibes</dt><dd id="buy-out">Escribe un monto</dd></div>
+          <div><dt>Mínimo</dt><dd id="buy-min"></dd></div>
+          <div id="impact-row"><dt>Impacto en el precio</dt><dd id="buy-impact"></dd></div>
+          <div><dt>BNB en liquidez</dt><dd id="pool"></dd></div>
+        </dl>
+        <label id="impact-check" class="check" hidden><input type="checkbox" id="accept-impact"> Entiendo que esta compra mueve mucho el precio y que pago más caro.</label>
+        <button class="button" id="buy-button" type="submit">Conectar billetera</button>
+        <button class="plain" id="add-token" type="button" hidden>Mostrar VICE en mi billetera</button>
+        <div id="buy-status" role="status" aria-live="polite"></div>
+        <a class="pancake" id="pancake" target="_blank" rel="noopener">Abrir en PancakeSwap</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="community" id="comunidad">
+    <div>
+      <h2>La ciudad empieza en Discord</h2>
+      <p>Avances del juego, ideas para la ciudad y gente con quien armar tu primera historia.</p>
+      <a class="button" data-discord>Entrar al Discord</a>
+    </div>
+  </section>
+</main>
+
+<dialog id="wallets" aria-labelledby="wallet-title">
+  <h3 id="wallet-title">Elige tu billetera</h3>
+  <div id="wallet-options"></div>
+  <form method="dialog"><button class="plain">Cancelar</button></form>
+</dialog>
+
+<footer>
+  <p>VICE es un proyecto independiente. No tiene relación con Rockstar Games ni con Take-Two Interactive.</p>
+</footer>
+</body>
+</html>
