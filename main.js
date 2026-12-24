@@ -1,18 +1,7 @@
 import { startBuy } from "./buy.js";
-import { contract, discord } from "./config.js";
+import { contract } from "./config.js";
 
 startBuy();
-
-for (const link of document.querySelectorAll("[data-discord]")) {
-  if (discord) {
-    link.href = discord;
-    link.rel = "noopener";
-    link.target = "_blank";
-  } else {
-    if (!link.closest("nav")) link.textContent = "Discord: próximamente";
-    link.setAttribute("aria-disabled", "true");
-  }
-}
 
 if (contract) {
   const link = document.createElement("a");
@@ -27,10 +16,10 @@ if (contract) {
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(contract);
-      copy.textContent = "Dirección copiada";
+      copy.textContent = "Address copied";
     } catch {
-      copy.textContent = "No se pudo copiar. Selecciona el texto";
+      copy.textContent = "Could not copy. Select the text";
     }
-    setTimeout(() => (copy.textContent = "Copiar dirección"), 2500);
+    setTimeout(() => (copy.textContent = "Copy address"), 2500);
   });
 }

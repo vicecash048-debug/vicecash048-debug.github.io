@@ -136,7 +136,7 @@ footer { padding: 32px var(--pad); font-size: 15px; }
   .brand img { height: 34px; }
   nav { gap: 14px; }
   nav a { font-size: 14px; }
-  nav a[href="#ciudad"] { display: none; }
+  nav a[href="#city"] { display: none; }
   dl div { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

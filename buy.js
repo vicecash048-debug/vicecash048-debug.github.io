@@ -57,7 +57,7 @@ function parseBnb(text) {
   return BigInt(whole || "0") * 10n ** 18n + BigInt(fraction.padEnd(18, "0"));
 }
 const show = (wei, digits) =>
-  (Number(wei) / 1e18).toLocaleString("es", { maximumFractionDigits: digits });
+  (Number(wei) / 1e18).toLocaleString("en-US", { maximumFractionDigits: digits });
 const impactOf = (amount, pool) => {
   const net = (Number(amount) * 9975) / 10000;
   return net / (Number(pool.bnb) + net);
@@ -72,14 +72,14 @@ function say(text, kind = "", hash) {
     link.href = `https://bscscan.com/tx/${hash}`;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "Ver la transacción";
+    link.textContent = "View transaction";
     status.append(" ", link);
   }
 }
 const explain = (error) =>
   error?.code === 4001
-    ? "Cancelaste la operación en tu billetera. No se envió nada."
-    : `No se pudo completar: ${error?.message ?? error}`;
+    ? "You cancelled it in your wallet. Nothing was sent."
+    : `Could not complete: ${error?.message ?? error}`;
 
 /* ---------- billeteras ---------- */
 const wallets = new Map();
@@ -90,7 +90,7 @@ let provider, account;
 
 function availableWallets() {
   const list = [...wallets.values()];
-  if (!list.length && window.ethereum) list.push({ info: { name: "Billetera del navegador" }, provider: window.ethereum });
+  if (!list.length && window.ethereum) list.push({ info: { name: "Browser wallet" }, provider: window.ethereum });
   return list;
 }
 
@@ -100,7 +100,7 @@ function chooseWallet() {
   const dialog = $("wallets");
   const options = $("wallet-options");
   options.replaceChildren();
-  $("wallet-title").textContent = list.length ? "Elige tu billetera" : "Abre la web en tu billetera";
+  $("wallet-title").textContent = list.length ? "Choose your wallet" : "Open this site in your wallet";
 
   return new Promise((resolve) => {
     let picked = null;
@@ -127,7 +127,7 @@ function chooseWallet() {
         const link = document.createElement("a");
         link.href = url;
         link.rel = "noopener";
-        link.textContent = `Abrir en ${name}`;
+        link.textContent = `Open in ${name}`;
         options.append(link);
       }
     }
@@ -161,7 +161,7 @@ async function useBsc() {
       blockExplorerUrls: ["https://bscscan.com"],
     }]);
   }
-  if ((await ask("eth_chainId")) !== BSC) throw new Error("tu billetera no está en BNB Smart Chain.");
+  if ((await ask("eth_chainId")) !== BSC) throw new Error("your wallet is not on BNB Smart Chain.");
 }
 
 /* ---------- formulario ---------- */
@@ -171,24 +171,24 @@ let quote = null; // { amount, out, impact }
 function paintButton() {
   const button = $("buy-button");
   button.disabled = busy || (Boolean(account) && (!quote || (quote.impact >= HIGH_IMPACT && !$("accept-impact").checked)));
-  button.textContent = account ? "Comprar VICE" : "Conectar billetera";
+  button.textContent = account ? "Buy VICE" : "Connect wallet";
 }
 
 async function refresh() {
   const amount = parseBnb($("buy-amount").value);
   quote = null;
   const pool = await readPool();
-  $("pool").textContent = pool ? `${show(pool.bnb, 5)} BNB` : "Sin liquidez";
-  if (!pool) throw new Error("todavía no hay liquidez en PancakeSwap.");
+  $("pool").textContent = pool ? `${show(pool.bnb, 5)} BNB` : "No liquidity";
+  if (!pool) throw new Error("there is no liquidity on PancakeSwap yet.");
   if (amount) {
     const out = await readQuote(amount);
     // Si el visitante cambió el monto mientras tanto, esta cotización ya no sirve.
     if (parseBnb($("buy-amount").value) !== amount) return;
     quote = { amount, out, impact: impactOf(amount, pool) };
   }
-  $("buy-out").textContent = quote ? `${show(quote.out, 2)} VICE` : "Escribe un monto";
+  $("buy-out").textContent = quote ? `${show(quote.out, 2)} VICE` : "Enter an amount";
   $("buy-min").textContent = quote ? `${show((quote.out * (10000n - SLIPPAGE_BPS)) / 10000n, 2)} VICE` : "";
-  $("buy-impact").textContent = quote ? `${(quote.impact * 100).toLocaleString("es", { maximumFractionDigits: 1 })} %` : "";
+  $("buy-impact").textContent = quote ? `${(quote.impact * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })} %` : "";
   $("impact-row").classList.toggle("high", Boolean(quote) && quote.impact >= HIGH_IMPACT);
   $("impact-check").hidden = !quote || quote.impact < HIGH_IMPACT;
   if ($("impact-check").hidden) $("accept-impact").checked = false;
@@ -201,26 +201,26 @@ async function buy() {
   await refresh();
   if (!quote) return;
   if (quote.out < (seen.out * (10000n - SLIPPAGE_BPS)) / 10000n)
-    return say("El precio cambió. Revisa la cotización nueva y vuelve a pulsar Comprar.", "bad");
+    return say("The price changed. Check the new quote and press Buy again.", "bad");
 
   const { amount, out } = quote;
   const balance = BigInt(await ask("eth_getBalance", [account, "latest"]));
-  if (balance < amount + GAS_RESERVE) return say("No tienes BNB suficiente para la compra y la comisión de red.", "bad");
+  if (balance < amount + GAS_RESERVE) return say("You do not have enough BNB for the purchase and the network fee.", "bad");
 
   const minimum = (out * (10000n - SLIPPAGE_BPS)) / 10000n;
   const deadline = BigInt((await read("eth_getBlockByNumber", ["latest", false])).timestamp) + 1200n;
   const data = "0x7ff36ab5" + word(minimum) + word(128) + word(account) + word(deadline) + word(2) + word(WBNB) + word(contract);
 
-  say("Confirma la compra en tu billetera.");
+  say("Confirm the purchase in your wallet.");
   const hash = await ask("eth_sendTransaction", [{ from: account, to: ROUTER, data, value: "0x" + amount.toString(16) }]);
-  say("Compra enviada. Esperando confirmación.", "", hash);
+  say("Purchase sent. Waiting for confirmation.", "", hash);
   let receipt = null;
   while (!receipt) {
     await new Promise((resolve) => setTimeout(resolve, 1500));
     receipt = await read("eth_getTransactionReceipt", [hash]);
   }
-  if (receipt.status !== "0x1") return say("La red rechazó la compra. Solo se cobró la comisión de red.", "bad", hash);
-  say("Compra confirmada. VICE ya está en tu billetera.", "ok", hash);
+  if (receipt.status !== "0x1") return say("The network rejected the purchase. Only the network fee was charged.", "bad", hash);
+  say("Purchase confirmed. VICE is now in your wallet.", "ok", hash);
   $("add-token").hidden = false;
   await refresh();
 }
@@ -239,7 +239,7 @@ export async function startBuy() {
   try {
     await refresh();
   } catch {
-    $("buy-closed").textContent = "La compra todavía no está abierta: falta la liquidez en PancakeSwap, o la red no responde.";
+    $("buy-closed").textContent = "Buying is not available right now: there is no liquidity on PancakeSwap, or the network is not responding.";
     return;
   }
   $("buy-closed").hidden = true;
