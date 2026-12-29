@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>First Night: a short story from the city of VICE</title>
+<meta name="description" content="You just got to the city with $200 and one phone number. Choose A or B and find one of seven endings. Free, in your browser, about a minute.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VICE">
+<meta property="og:url" content="https://vicecash048-debug.github.io/play.html">
+<meta property="og:title" content="First Night: seven endings, one minute">
+<meta property="og:description" content="You have $200 and one phone number. What does your character do? A free text story from the city of VICE.">
+<meta property="og:image" content="https://vicecash048-debug.github.io/img/share-play.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration of two people closing a deal at the docks, with the title First Night">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@VicecashGame">
+<meta name="theme-color" content="#17120f">
+<link rel="canonical" href="https://vicecash048-debug.github.io/play.html">
+<link rel="icon" type="image/png" href="img/token.png">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="play.css">
+<script type="module" src="play.js"></script>
+</head>
+<body class="play">
+<header class="bar">
+  <a class="brand" href="./"><img src="img/logo.svg" alt="VICE, home" height="40"></a>
+  <dl class="stats" aria-label="Your character">
+    <div><dt>Cash</dt><dd id="cash">$200</dd></div>
+    <div><dt>Heat</dt><dd id="heat">0 of 5</dd></div>
+  </dl>
+</header>
+
+<main class="scene">
+  <img id="art" src="img/tall-hero.webp" width="800" height="1000" alt="">
+  <div class="scene-text">
+    <div id="story" tabindex="-1">
+      <p id="lead" class="lead"></p>
+      <h1 id="title">First Night</h1>
+      <p id="text">You just got to the city with $200 and one phone number. Every choice closes a door. There are seven endings.</p>
+    </div>
+    <div id="choices" class="choices"><button class="button" type="button" id="start">Start the night</button></div>
+    <noscript><p>This story needs JavaScript to run.</p></noscript>
+    <div id="end" hidden>
+      <p id="found"></p>
+      <div class="actions">
+        <button class="button" type="button" id="share">Share my ending</button>
+        <button class="plain" type="button" id="again">Play again</button>
+      </div>
+      <p id="share-status" role="status" aria-live="polite"></p>
+      <h2>In the game, the others are real people</h2>
+      <p>This is a short text story, not the game. VICE is a multiplayer roleplay game in development, where the driver, the clerk and the officer are other players.</p>
+      <p><a href="./">See the game</a> <a href="./#coin">See its coin</a></p>
+      <p class="small">The cash in this story is not real money and is not VICE. The coin cannot be spent in the game yet, and it is not an investment.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>
