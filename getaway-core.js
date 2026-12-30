@@ -285,5 +285,5 @@ function hud(c, W, H, g, art, glowOn, opt) {
       c.fillStyle = on ? INK : PAPER; c.font = `${27 * u}px Anton, Impact, sans-serif`; c.fillText(t1, x0 + 62 * u, y + 42 * u); c.fillText(t2, x0 + 62 * u, y + 74 * u);
     });
   }
-  g.notes.forEach((n, i) => { const k = Math.min(1, n.t * 7), size = Math.min(40 * u, (W * 0.92) / (n.text.length * 0.46)) * (0.7 + 0.3 * k); c.globalAlpha = clamp((1.15 - n.t) * 3, 0, 1); text(c, n.text, W / 2, H * 0.31 - n.t * 22 * u - i * 46 * u, size, n.color, "center"); c.globalAlpha = 1; });
+  g.notes.forEach((n, i) => { const k = Math.min(1, n.t * 7), size = Math.min(40 * u, (W * 0.92) / (n.text.length * 0.46)) * (0.7 + 0.3 * k); c.globalAlpha = clamp((1.15 - n.t) * 3, 0, 1); text(c, n.text, W / 2, Math.max(H * 0.31, H * 0.2 + 160 * u) - n.t * 22 * u - (g.notes.length - 1 - i) * 46 * u, size, n.color, "center"); c.globalAlpha = 1; });
 }
