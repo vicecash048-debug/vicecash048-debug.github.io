@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Getaway: a free driving minigame from the city of VICE</title>
+<meta name="description" content="Three lanes, heavy traffic and the police in your mirror. Grab the cash and see how far you get. Free, in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VICE">
+<meta property="og:url" content="https://vicecash048-debug.github.io/getaway.html">
+<meta property="og:title" content="Getaway: how far do you get?">
+<meta property="og:description" content="Three lanes, heavy traffic and the police in your mirror. A free browser minigame, no sign-up.">
+<meta property="og:image" content="https://vicecash048-debug.github.io/img/share-getaway.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red car on a three-lane road at sunset, with the title Getaway">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@VicecashGame">
+<meta name="theme-color" content="#17120f">
+<link rel="canonical" href="https://vicecash048-debug.github.io/getaway.html">
+<link rel="icon" type="image/png" href="img/token.png">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="getaway-core.js">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="getaway.css">
+<script type="module" src="getaway.js"></script>
+</head>
+<body class="getaway">
+<canvas id="road" role="img" aria-label="A red car on a three-lane road with traffic"></canvas>
+
+<main id="menu" class="panel">
+  <h1 id="title" tabindex="-1">Getaway</h1>
+  <p id="lead">The police are in your mirror. Grab the cash, dodge the traffic and see how far you get.</p>
+  <dl id="score" hidden>
+    <div><dt>Cash</dt><dd id="cash"></dd></div>
+    <div><dt>Distance</dt><dd id="km"></dd></div>
+    <div><dt>Your best</dt><dd id="best"></dd></div>
+  </dl>
+  <div class="actions">
+    <button class="button" type="button" id="start">Drive</button>
+    <button class="plain" type="button" id="share" hidden>Challenge a friend</button>
+  </div>
+  <p id="share-status" role="status" aria-live="polite"></p>
+  <p id="how" class="how"></p>
+  <div id="more" hidden>
+    <p>This is a small arcade game, not the game we are building. VICE is a multiplayer roleplay game in development, where the officer behind you is another player.</p>
+    <p class="links"><a href="./">See the game</a> <a href="play.html">Play the story</a> <a href="./#coin">See its coin</a></p>
+    <p class="small">The cash here is not real money and is not VICE. The coin cannot be spent in the game yet, and it is not an investment.</p>
+  </div>
+  <noscript><p>Getaway needs JavaScript to run.</p></noscript>
+</main>
+
+<div class="corner">
+  <a class="corner-button" href="./">Home</a>
+  <button class="corner-button" type="button" id="sound" aria-pressed="true">Sound on</button>
+</div>
+</body>
+</html>
